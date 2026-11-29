@@ -3,59 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-日曆 (K-Calendar) - 東方傳統手撕日曆與農曆黃曆</title>
-    <meta name="description" content="傳統與現代交融的韓式傳統日曆。100年精準農曆、二十四節氣、3D手撕日曆、無煞吉日、新年運勢、今日運勢與生辰八字生肖配對。">
+    <title>Kant Apps - 融合東方傳統美學與現代體驗的 iOS 應用程式</title>
+    <meta name="description" content="Kant (Jung Gu Kim) 官方應用程式首頁。探索 K-日曆 (K-Calendar)、K-數獨 (K-Sudoku) 等融合韓紙美學與現代互動的免費 iOS 應用程式。">
     <link rel="alternate" hreflang="ko" href="https://kkant23.github.io/">
     <link rel="alternate" hreflang="en" href="https://kkant23.github.io/en/">
     <link rel="alternate" hreflang="ja" href="https://kkant23.github.io/ja/">
     <link rel="alternate" hreflang="zh-Hans" href="https://kkant23.github.io/zh-hans/">
     <link rel="alternate" hreflang="zh-Hant" href="https://kkant23.github.io/zh-hant/">
-    <link rel="alternate" hreflang="x-default" href="https://kkant23.github.io/">
+    <link rel="alternate" hreflang="x-default" href="https://kkant23.github.io/en/">
     <style>
         :root {
             --primary: #8C2D19;
             --primary-hover: #732414;
+            --primary-soft: #F7ECE8;
             --bg: #FBF9F5;
             --card-bg: #FFFFFF;
+            --surface: #FAF6F0;
             --text-main: #2D241E;
             --text-sub: #665C54;
+            --text-muted: #9A8F86;
             --border: #ECE4D8;
         }
         * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
             margin: 0;
-            padding: 30px 16px;
             background-color: var(--bg);
             color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
-        .container {
-            max-width: 760px;
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 24px;
-            box-shadow: 0 12px 36px rgba(140, 45, 25, 0.08);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(251, 249, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
         }
-        .lang-bar {
+        .header-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 12px 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            padding: 10px 18px;
-            background: #FAFAFA;
-            border-bottom: 1px solid var(--border);
-            gap: 6px;
+            gap: 10px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        .brand-seal {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+            box-shadow: 0 3px 10px rgba(140, 45, 25, 0.25);
+        }
+        .brand-name {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .lang-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
         }
         .lang-btn {
-            padding: 5px 12px;
+            padding: 5px 11px;
             font-size: 13px;
             font-weight: 500;
             color: var(--text-sub);
@@ -63,95 +93,494 @@
             border-radius: 16px;
             transition: all 0.2s ease;
         }
-        .lang-btn:hover { background: #EFE8E1; color: var(--text-main); }
-        .lang-btn.active { background: var(--primary); color: #FFFFFF; font-weight: 600; }
-        .banner-wrap {
+        .lang-btn:hover {
+            background: #EFE8E1;
+            color: var(--text-main);
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .main-wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 40px 20px 56px;
+        }
+        .hero {
+            text-align: center;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EE 100%);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 48px 28px 40px;
+            box-shadow: 0 12px 36px rgba(140, 45, 25, 0.06);
+            margin-bottom: 44px;
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: 34px;
+            line-height: 1.3;
+            margin: 0 0 14px 0;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+        .hero p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--text-sub);
+            max-width: 620px;
+            margin: 0 auto 24px auto;
+        }
+        .hero-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hero-pill {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 0 4px;
+        }
+        .section-head h2 {
+            font-size: 22px;
+            margin: 0;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+        .section-head p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(140, 45, 25, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 38px rgba(140, 45, 25, 0.11);
+        }
+        .card-banner-link {
+            display: block;
+            text-decoration: none;
+        }
+        .card-banner {
+            position: relative;
             width: 100%;
-            background-color: #F8F9FB;
+            aspect-ratio: 16 / 9;
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
             overflow: hidden;
-            line-height: 0;
         }
-        .banner-img { width: 100%; height: auto; display: block; object-fit: cover; }
-        .content-area { padding: 32px 28px; text-align: center; }
-        h1 { font-size: 24px; margin: 0 0 10px 0; color: var(--primary); font-weight: 700; }
-        p.desc { font-size: 15px; line-height: 1.7; color: var(--text-sub); margin: 0 auto 28px auto; max-width: 600px; }
-        .btn-group { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .app-card:hover .card-banner img {
+            transform: scale(1.03);
+        }
+        .category-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(45, 36, 30, 0.82);
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .app-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            box-shadow: 0 4px 12px rgba(45, 36, 30, 0.12);
+            flex-shrink: 0;
+        }
+        .app-titles h3 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .app-titles h3 a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .app-titles h3 a:hover {
+            text-decoration: underline;
+        }
+        .app-tagline {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+        .app-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-sub);
+            margin: 0 0 16px 0;
+            flex: 1;
+        }
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
         a.btn {
+            flex: 1;
             display: inline-flex;
             justify-content: center;
             align-items: center;
             text-decoration: none;
             font-weight: 600;
-            font-size: 15px;
-            border-radius: 14px;
+            font-size: 14px;
+            padding: 12px 14px;
+            border-radius: 13px;
             transition: all 0.2s ease;
-            cursor: pointer;
         }
-        a.btn-download {
-            background-color: var(--primary);
+        a.btn-primary {
+            background: var(--primary);
             color: #FFFFFF;
-            width: 100%;
-            max-width: 420px;
-            padding: 15px 24px;
-            font-size: 16px;
-            box-shadow: 0 4px 14px rgba(140, 45, 25, 0.25);
+            box-shadow: 0 4px 12px rgba(140, 45, 25, 0.22);
         }
-        a.btn-download:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
-        .sub-btn-group { display: flex; gap: 8px; width: 100%; max-width: 420px; justify-content: center; flex-wrap: wrap; }
-        a.btn-sub { flex: 1 1 120px; background-color: #F5EFE9; color: var(--text-main); padding: 11px 16px; font-size: 13px; }
-        a.btn-sub:hover { background-color: #EAE1D7; }
-        .footer { margin-top: 24px; font-size: 12px; color: #9E938A; }
+        a.btn-primary:hover {
+            background: var(--primary-hover);
+        }
+        a.btn-outline {
+            background: #F5EFE9;
+            color: var(--text-main);
+        }
+        a.btn-outline:hover {
+            background: #EAE1D7;
+        }
+        .card-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+        }
+        .card-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .card-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .card-links .dot {
+            color: #C7BBB1;
+        }
+        .coming-banner {
+            background: var(--card-bg);
+            border: 1px dashed #D6C7B8;
+            border-radius: 22px;
+            padding: 28px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+        .coming-text {
+            max-width: 620px;
+        }
+        .coming-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .coming-banner h3 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+        .coming-banner p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-sub);
+        }
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background: var(--text-main);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 13px;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+        .contact-btn:hover {
+            opacity: 0.88;
+        }
+        .site-footer {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        .footer-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .footer-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        @media (max-width: 760px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 36px 20px 32px;
+            }
+            .hero h1 {
+                font-size: 25px;
+            }
+        }
         @media (max-width: 480px) {
-            .content-area { padding: 24px 18px; }
-            h1 { font-size: 21px; }
-            p.desc { font-size: 14px; }
-            .sub-btn-group { flex-direction: column; }
-            a.btn-sub { width: 100%; }
+            .main-wrap {
+                padding: 24px 14px 40px;
+            }
+            .hero h1 {
+                font-size: 22px;
+            }
+            .hero p {
+                font-size: 14px;
+            }
+            .card-body {
+                padding: 20px 18px;
+            }
+            .card-actions {
+                flex-direction: column;
+            }
+            .contact-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="lang-bar">
-            <a href="/" class="lang-btn">한국어</a>
-            <a href="/en/" class="lang-btn">English</a>
-            <a href="/ja/" class="lang-btn">日本語</a>
-            <a href="/zh-hans/" class="lang-btn">简体中文</a>
-            <a href="/zh-hant/" class="lang-btn active">繁體中文</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/zh-hant/" class="brand">
+                <span class="brand-seal">K</span>
+                <span class="brand-name">Kant Apps</span>
+            </a>
+            <nav class="lang-group" aria-label="Language Switcher">
+                    <a href="/" class="lang-btn">한국어</a>
+                    <a href="/en/" class="lang-btn">English</a>
+                    <a href="/ja/" class="lang-btn">日本語</a>
+                    <a href="/zh-hans/" class="lang-btn">简体中文</a>
+                    <a href="/zh-hant/" class="lang-btn active">繁體中文</a>
+            </nav>
         </div>
+    </header>
 
-        <div class="banner-wrap">
-            <img src="/banner_en.jpg" alt="K-日曆 傳統與現代交融的韓式傳統日曆" class="banner-img">
-        </div>
+    <main class="main-wrap">
+        <section class="hero">
+            <span class="eyebrow">K-HERITAGE × MODERN iOS STUDIO</span>
+            <h1>東方傳統美學與現代體驗<br>交融的 iOS 應用程式合集</h1>
+            <p>將溫潤韓紙質感與傳統丹青配色融入精緻現代的 iOS 介面，為 iPhone 與 iPad 使用者打造純淨、安心且充滿溫度的日常應用程式。</p>
+            <div class="hero-pills">
+                <span class="hero-pill">iPhone & iPad</span>
+                <span class="hero-pill">支援 5 種語言</span>
+                <span class="hero-pill">100% 免費</span>
+                <span class="hero-pill">支援離線</span>
+            </div>
+        </section>
 
-        <div class="content-area">
-            <h1>K-日曆 (K-Calendar)</h1>
-            <p class="desc">
-                傳統與現代交融的東方美學日曆。集百年精準農曆換算、二十四節氣、無煞吉日（搬家吉日）、3D手撕韓紙日曆、新年運勢、今日運勢與十二生肖八字配對於一身的免費日曆應用程式。
-            </p>
-
-            <div class="btn-group">
-                <a href="https://apps.apple.com/app/id6829391447" class="btn btn-download" target="_blank" rel="noopener">
-                     前往 App Store 免費下載
-                </a>
-                <div class="sub-btn-group">
-                    <a href="/kcalendar/support_zh_hant.html" class="btn btn-sub">
-                        客戶支援 (Support)
-                    </a>
-                    <a href="/kcalendar/privacy_zh_hant.html" class="btn btn-sub">
-                        隱私權政策
-                    </a>
-                    <a href="/app-ads.txt" class="btn btn-sub">
-                        app-ads.txt
-                    </a>
-                </div>
+        <section aria-labelledby="apps-heading">
+            <div class="section-head">
+                <h2 id="apps-heading">應用程式陣容</h2>
+                <p>探索 Kant Studio 匠心打造的 K 系列應用程式。</p>
             </div>
 
-            <div class="footer">
-                © 2026 Kant (Jung Gu Kim). All rights reserved.
+            <div class="apps-grid">
+                <article class="app-card">
+                    <a href="/kcalendar/zh-hant/" class="card-banner-link">
+                        <div class="card-banner">
+                            <img src="/kcalendar/banner_en.jpg" alt="K-日曆宣傳橫幅" loading="lazy">
+                            <span class="category-badge">工具程式 · 傳統黃曆</span>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <div class="app-header">
+                            <img src="/kcalendar/icon.png" alt="K-日曆 (K-Calendar) icon" class="app-icon">
+                            <div class="app-titles">
+                                <h3><a href="/kcalendar/zh-hant/">K-日曆 (K-Calendar)</a></h3>
+                                <div class="app-tagline">3D手撕韓紙日曆 · 百年農曆 · 運勢</div>
+                            </div>
+                        </div>
+                        <p class="app-desc">集百年精準農曆換算、二十四節氣、無煞吉日、3D手撕韓紙日曆、新年與今日運勢及十二生肖八字配對於一身的傳統美學日曆應用程式。</p>
+                        <div class="tag-list">
+                        <span class="tag">百年農曆·節氣</span>
+                        <span class="tag">3D手撕日曆</span>
+                        <span class="tag">新年·今日運勢</span>
+                        <span class="tag">主畫面小工具</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/kcalendar/zh-hant/" class="btn btn-primary">查看詳情 →</a>
+                            <a href="https://apps.apple.com/app/id6829391447" class="btn btn-outline" target="_blank" rel="noopener"> App Store</a>
+                        </div>
+                        <div class="card-links">
+                            <a href="/kcalendar/support_zh_hant.html">客戶支援</a>
+                            <span class="dot">·</span>
+                            <a href="/kcalendar/privacy_zh_hant.html">隱私權政策</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="app-card">
+                    <a href="/ksudoku/zh-hant/" class="card-banner-link">
+                        <div class="card-banner">
+                            <img src="/ksudoku/banner_zh_hant.jpg" alt="K-數獨宣傳橫幅" loading="lazy">
+                            <span class="category-badge">益智解謎 · 數獨遊戲</span>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <div class="app-header">
+                            <img src="/ksudoku/icon.png" alt="K-數獨 (K-Sudoku) icon" class="app-icon">
+                            <div class="app-titles">
+                                <h3><a href="/ksudoku/zh-hant/">K-數獨 (K-Sudoku)</a></h3>
+                                <div class="app-tagline">雅緻韓風現代數獨遊戲</div>
+                            </div>
+                        </div>
+                        <p class="app-desc">提供100%唯一解驗證的4種難度、每日挑戰、水彩風格韓國17個市道巡禮以及全球60國大師挑戰的免費現代數獨應用程式。</p>
+                        <div class="tag-list">
+                        <span class="tag">4種唯一解</span>
+                        <span class="tag">每日挑戰</span>
+                        <span class="tag">韓國17市道</span>
+                        <span class="tag">全球60國</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/ksudoku/zh-hant/" class="btn btn-primary">查看詳情 →</a>
+                            <a href="https://apps.apple.com/" class="btn btn-outline" target="_blank" rel="noopener"> App Store</a>
+                        </div>
+                        <div class="card-links">
+                            <a href="/ksudoku/support_zh_hant.html">客戶支援</a>
+                            <span class="dot">·</span>
+                            <a href="/ksudoku/privacy_zh_hant.html">隱私權政策</a>
+                        </div>
+                    </div>
+                </article>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <section class="coming-banner">
+            <div class="coming-text">
+                <span class="coming-badge">COMING SOON</span>
+                <h3>更多 K 系列應用程式正在籌備中</h3>
+                <p>如果您有任何使用疑問、問題回報或新應用程式建議，歡迎隨時與開發者聯繫。</p>
+            </div>
+            <a href="mailto:kkant23@icloud.com" class="contact-btn">✉ 聯絡開發者</a>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="mailto:kkant23@icloud.com">kkant23@icloud.com</a>
+                <span>·</span>
+                <a href="/app-ads.txt">app-ads.txt</a>
+            </div>
+            <div>© 2026 Kant (Jung Gu Kim). All rights reserved.</div>
+        </footer>
+    </main>
 </body>
 </html>
