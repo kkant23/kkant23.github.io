@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-数独 (K-Sudoku) - 东方韩纸现代数独</title>
+    <meta name="description" content="东方韩纸美学与现代数独体验的优雅结合。4大难度、每日挑战、韩国17省市巡游与全球60国达人大师挑战，100%免费且支持离线畅玩。">
+    <link rel="alternate" hreflang="ko" href="https://kkant23.github.io/ksudoku/">
+    <link rel="alternate" hreflang="en" href="https://kkant23.github.io/ksudoku/en/">
+    <link rel="alternate" hreflang="ja" href="https://kkant23.github.io/ksudoku/ja/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://kkant23.github.io/ksudoku/zh-hans/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://kkant23.github.io/ksudoku/zh-hant/">
+    <link rel="alternate" hreflang="x-default" href="https://kkant23.github.io/ksudoku/en/">
+    <style>
+        :root {
+            --primary: #8C2D19;
+            --primary-hover: #732414;
+            --bg: #FBF9F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2D241E;
+            --text-sub: #665C54;
+            --border: #ECE4D8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
+            margin: 0;
+            padding: 30px 16px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 780px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 12px 36px rgba(140, 45, 25, 0.08);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px 18px;
+            background: #FAFAFA;
+            border-bottom: 1px solid var(--border);
+            gap: 6px;
+        }
+        .lang-btn {
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-sub);
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover { background: #EFE8E1; color: var(--text-main); }
+        .lang-btn.active { background: var(--primary); color: #FFFFFF; font-weight: 600; }
+        .banner-wrap {
+            width: 100%;
+            background-color: #FBF6EE;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            line-height: 0;
+        }
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        .content-area {
+            padding: 32px 28px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 26px;
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        p.desc {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text-sub);
+            margin: 0 auto 24px auto;
+            max-width: 600px;
+        }
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 0 0 28px 0;
+            text-align: left;
+        }
+        .feat-card {
+            background: #FAF6F0;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .feat-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .feat-desc {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-sub);
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        a.btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        a.btn-download {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            width: 100%;
+            max-width: 440px;
+            padding: 15px 24px;
+            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(140, 45, 25, 0.25);
+        }
+        a.btn-download:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+        .sub-btn-group {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            max-width: 440px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        a.btn-sub {
+            flex: 1 1 120px;
+            background-color: #F5EFE9;
+            color: var(--text-main);
+            padding: 11px 16px;
+            font-size: 13px;
+        }
+        a.btn-sub:hover { background-color: #EAE1D7; }
+        .footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #9E938A;
+        }
+        @media (max-width: 560px) {
+            .content-area { padding: 24px 18px; }
+            .feat-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 22px; }
+            p.desc { font-size: 14px; }
+            .sub-btn-group { flex-direction: column; }
+            a.btn-sub { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-bar">
+            <a href="/ksudoku/" class="lang-btn">한국어</a>
+            <a href="/ksudoku/en/" class="lang-btn">English</a>
+            <a href="/ksudoku/ja/" class="lang-btn">日本語</a>
+            <a href="/ksudoku/zh-hans/" class="lang-btn active">简体中文</a>
+            <a href="/ksudoku/zh-hant/" class="lang-btn">繁體中文</a>
+        </div>
+        <div class="banner-wrap">
+            <img src="/ksudoku/banner_zh_hans.jpg" alt="K-数独 (K-Sudoku) - 东方韩纸现代数独" class="banner-img">
+        </div>
+        <div class="content-area">
+            <h1>K-数独 (K-Sudoku)</h1>
+            <p class="desc">100%唯一解保障的4大经典难度、每日梅花印章挑战、水彩韩国17省市85关与全球60国300关达人巡游，全免费离线畅玩</p>
+            <div class="feat-grid">
+                <div class="feat-card">
+                    <div class="feat-title">四大游戏模式</div>
+                    <div class="feat-desc">经典4难度 · 每日挑战 · 韩国17省市(85关) · 世界60国(300关)</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-title">现代流畅体验</div>
+                    <div class="feat-desc">100%唯一解验证 · 数字优先快填 · 智能提示 · 自动笔记 · 连击加分</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-title">护眼三档主题</div>
+                    <div class="feat-desc">自动·浅色(韩纸)·深色(墨色) · 完美适配 iPhone/iPad 横竖屏</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-title">5国语言切换</div>
+                    <div class="feat-desc">简体中文 · 繁體中文 · 한국어 · English · 日本語 实时切换</div>
+                </div>
+            </div>
+            <div class="btn-group">
+                <a href="https://apps.apple.com/" class="btn btn-download" target="_blank" rel="noopener">
+                     在 App Store 免费下载
+                </a>
+                <div class="sub-btn-group">
+                    <a href="/ksudoku/support_zh_hans.html" class="btn btn-sub">客户支持 (Support)</a>
+                    <a href="/ksudoku/privacy_zh_hans.html" class="btn btn-sub">隐私政策</a>
+                    <a href="/app-ads.txt" class="btn btn-sub">app-ads.txt</a>
+                </div>
+            </div>
+            <div class="footer">
+                © 2026 Kant (Jung Gu Kim). All rights reserved.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

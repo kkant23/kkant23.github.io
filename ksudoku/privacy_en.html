@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Sudoku - Privacy Policy</title>
+    <meta name="description" content="K-Sudoku - Privacy Policy">
+    <style>
+        :root {
+            --primary: #8C2D19;
+            --bg: #FBF9F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2D241E;
+            --text-sub: #665C54;
+            --border: #ECE4D8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 36px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(140, 45, 25, 0.06);
+            border: 1px solid var(--border);
+        }
+        .header { border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+        h1 { color: var(--primary); font-size: 24px; margin: 0 0 8px 0; }
+        .sub-desc { color: var(--text-sub); font-size: 15px; line-height: 1.6; margin: 0; }
+        h2 { font-size: 18px; color: var(--primary); margin-top: 28px; margin-bottom: 14px; border-left: 4px solid var(--primary); padding-left: 10px; }
+        h3 { font-size: 16px; margin: 16px 0 6px 0; color: var(--text-main); }
+        p, li { font-size: 14px; line-height: 1.7; color: var(--text-sub); }
+        ul { padding-left: 20px; margin: 8px 0; }
+        blockquote {
+            margin: 8px 0 16px 0; padding: 12px 16px;
+            background-color: #F8F5F0; border-left: 3px solid #C4A482;
+            border-radius: 0 8px 8px 0; color: #4A3E37; font-size: 14px; line-height: 1.6;
+        }
+        .card { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+        .card h4 { margin: 0 0 8px 0; color: var(--text-main); font-size: 15px; }
+        .contact-box { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+        .contact-item { margin: 8px 0; font-size: 14px; }
+        .contact-item strong { color: var(--text-main); }
+        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .footer-nav {
+            margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+        .footer-nav a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; }
+        .footer-nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: 13px;">
+            <a href="/ksudoku/en/" style="color: var(--primary); text-decoration: none; font-weight: 600;">← Back to Home</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <a href="/ksudoku/privacy.html" style="color: var(--text-sub); text-decoration: none;">한국어</a> |
+                <a href="/ksudoku/privacy_en.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">English</a> |
+                <a href="/ksudoku/privacy_ja.html" style="color: var(--text-sub); text-decoration: none;">日本語</a> |
+                <a href="/ksudoku/privacy_zh_hans.html" style="color: var(--text-sub); text-decoration: none;">简体中文</a> |
+                <a href="/ksudoku/privacy_zh_hant.html" style="color: var(--text-sub); text-decoration: none;">繁體中文</a>
+            </div>
+        </div>
+        <div class="header">
+            <h1>K-Sudoku Privacy Policy</h1>
+            <p class="sub-desc">K-Sudoku ("the App") respects your privacy and complies with applicable data protection regulations. This policy transparently explains how data is handled when you use the App.</p>
+        </div>
+
+        <h2>1. Data Collection & Local Storage</h2>
+        <ul>
+            <li><strong>No Personal Identity Collected</strong>: The App does not require registration or login and never collects personally identifiable information such as your name, phone number, or email.</li>
+            <li><strong>On-Device Local Storage</strong>: Your <strong>active puzzles, statistics, Daily Challenge stamps, and Korea/World Tour progress</strong> are stored exclusively on your device and never transmitted to external servers.</li>
+            <li><strong>100% Offline Puzzle Engine</strong>: All puzzle generation and unique-solution validation occur locally on your device.</li>
+        </ul>
+
+        <h2>2. Third-Party SDKs & Automated Diagnostics</h2>
+        <p>To keep the App 100% free and maintain high stability, we integrate the following trusted third-party SDKs:</p>
+
+        <div class="card">
+            <h4>① Google Mobile Ads (AdMob)</h4>
+            <ul>
+                <li><strong>Data Collected</strong>: Device identifiers (IDFA or non-identifying device ID), ad impressions and interactions</li>
+                <li><strong>Purpose</strong>: Serving adaptive bottom banners and optional rewarded/interstitial ads for helper items (Smart Hint, Auto Notes, Revive, Developer Support)</li>
+                <li><strong>Privacy</strong>: Processed as non-personally identifiable statistical data.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h4>② Google Firebase Analytics &amp; Crashlytics</h4>
+            <ul>
+                <li><strong>Data Collected</strong>: Screen views, anonymized UI interaction events, and crash diagnostic logs</li>
+                <li><strong>Purpose</strong>: Improving app stability, fixing crashes, and analyzing aggregate usage trends</li>
+                <li><strong>Privacy</strong>: Fully anonymized and cannot identify individual users.</li>
+            </ul>
+        </div>
+
+        <h2>3. Data Retention</h2>
+        <ul>
+            <li>We do not operate a central user server and do not store your personal data.</li>
+            <li>Deleting the App permanently removes all locally stored game progress and settings from your device.</li>
+        </ul>
+
+        <h2>4. Your Rights & Controls</h2>
+        <p>You can control data permissions directly in your iOS device settings at any time:</p>
+        <ul>
+            <li><strong>Ad Tracking Control</strong>: Disable tracking under iOS <code>Settings &gt; Privacy &amp; Security &gt; Tracking</code>.</li>
+            <li><strong>Data Deletion</strong>: Uninstalling K-Sudoku immediately deletes all local game data.</li>
+        </ul>
+
+        <h2>5. Privacy Contact</h2>
+        <p>If you have any questions regarding this Privacy Policy, please contact us:</p>
+        <div class="contact-box">
+            <div class="contact-item"><strong>Privacy Officer</strong>: Jung Gu Kim (Kant)</div>
+            <div class="contact-item"><strong>Contact Email</strong>: <a href="mailto:kkant23@icloud.com">kkant23@icloud.com</a></div>
+            <div class="contact-item"><strong>Effective Date</strong>: November 29, 2026</div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="/ksudoku/en/">← Back to Home</a>
+            <a href="/ksudoku/support_en.html">View Support →</a>
+        </div>
+    </div>
+</body>
+</html>

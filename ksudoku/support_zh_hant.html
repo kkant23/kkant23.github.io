@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-數獨 (K-Sudoku) - 客戶支援</title>
+    <meta name="description" content="K-數獨 (K-Sudoku) - 客戶支援">
+    <style>
+        :root {
+            --primary: #8C2D19;
+            --bg: #FBF9F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2D241E;
+            --text-sub: #665C54;
+            --border: #ECE4D8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 36px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(140, 45, 25, 0.06);
+            border: 1px solid var(--border);
+        }
+        .header { border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+        h1 { color: var(--primary); font-size: 24px; margin: 0 0 8px 0; }
+        .sub-desc { color: var(--text-sub); font-size: 15px; line-height: 1.6; margin: 0; }
+        h2 { font-size: 18px; color: var(--primary); margin-top: 28px; margin-bottom: 14px; border-left: 4px solid var(--primary); padding-left: 10px; }
+        h3 { font-size: 16px; margin: 16px 0 6px 0; color: var(--text-main); }
+        p, li { font-size: 14px; line-height: 1.7; color: var(--text-sub); }
+        ul { padding-left: 20px; margin: 8px 0; }
+        blockquote {
+            margin: 8px 0 16px 0; padding: 12px 16px;
+            background-color: #F8F5F0; border-left: 3px solid #C4A482;
+            border-radius: 0 8px 8px 0; color: #4A3E37; font-size: 14px; line-height: 1.6;
+        }
+        .card { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+        .card h4 { margin: 0 0 8px 0; color: var(--text-main); font-size: 15px; }
+        .contact-box { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+        .contact-item { margin: 8px 0; font-size: 14px; }
+        .contact-item strong { color: var(--text-main); }
+        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .footer-nav {
+            margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+        .footer-nav a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; }
+        .footer-nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: 13px;">
+            <a href="/ksudoku/zh-hant/" style="color: var(--primary); text-decoration: none; font-weight: 600;">← 返回首頁</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <a href="/ksudoku/support.html" style="color: var(--text-sub); text-decoration: none;">한국어</a> |
+                <a href="/ksudoku/support_en.html" style="color: var(--text-sub); text-decoration: none;">English</a> |
+                <a href="/ksudoku/support_ja.html" style="color: var(--text-sub); text-decoration: none;">日本語</a> |
+                <a href="/ksudoku/support_zh_hans.html" style="color: var(--text-sub); text-decoration: none;">简体中文</a> |
+                <a href="/ksudoku/support_zh_hant.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">繁體中文</a>
+            </div>
+        </div>
+        <div class="header">
+            <h1>K-數獨 (K-Sudoku) 客戶支援與常見問題</h1>
+            <p class="sub-desc">歡迎造訪融合東方韓紙美學與現代數獨互動的 <strong>K-數獨 (K-Sudoku)</strong> 官方支援頁面。<br>如有任何使用疑問、錯誤回報或功能建議，隨時歡迎與我們聯繫。</p>
+        </div>
+
+        <h2>📌 應用程式簡介</h2>
+        <ul>
+            <li><strong>應用程式名稱</strong>: K-數獨 (K-Sudoku)</li>
+            <li><strong>最新版本</strong>: 1.0.0</li>
+            <li><strong>系統需求</strong>: iOS 17.0 以上 (全面支援 iPhone &amp; iPad 橫豎螢幕)</li>
+            <li><strong>核心功能</strong>:<ul><li>回溯 + MRV 演算法嚴格驗證 100% 唯一解的 4 大經典難度（初心·熟練·名人·達人）</li><li>依星期動態變化難度與梅花印章收集的「每日挑戰」</li><li>水彩手繪韓國地圖 17 省市共 85 關「韓國挑戰」</li><li>水彩手繪世界地圖 6 大洲 60 國共 300 關達人級「世界挑戰」</li><li>數字優先快速輸入、智慧提示、自動筆記、3段深色模式與 5 國語言即時切換</li></ul></li>
+        </ul>
+
+        <h2>💡 常見問題 (FAQ)</h2>
+        <h3>Q1. 沒有網路連線時可以離線遊玩嗎？</h3>
+        <blockquote><strong>完全可以。</strong> K-數獨的所有題目產生與唯一解驗證皆於裝置本機 100% 離線完成，飛航模式下也能流暢暢玩所有遊戲模式。</blockquote>
+
+        <h3>Q2. 我的遊戲進度與統計紀錄會上傳至伺服器嗎？</h3>
+        <blockquote><strong>絕不會。</strong> K-數獨無需註冊登入，所有存檔、統計資訊、每日印章及巡遊通關進度僅儲存在您的個人裝置本機。</blockquote>
+
+        <h3>Q3. 所有功能都是免費的嗎？</h3>
+        <blockquote><strong>是的，100% 免費。</strong> 無任何付費訂閱或內購項目。使用智慧提示、自動筆記或失誤復活等輔助道具時，觀看短廣告即可免費使用。</blockquote>
+
+        <h2>📬 聯絡與支援</h2>
+        <p>若您在使用過程中遇到任何問題或有寶貴建議，請隨時透過以下方式與我們聯繫：</p>
+        <div class="contact-box">
+            <div class="contact-item"><strong>開發者</strong>: 金正九 (Jung Gu Kim / Kant)</div>
+            <div class="contact-item"><strong>支援電子郵件</strong>: <a href="mailto:kkant23@icloud.com">kkant23@icloud.com</a></div>
+            <div class="contact-item"><strong>回覆時間</strong>: 工作日 24 小時內為您提供誠摯回覆。</div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="/ksudoku/zh-hant/">← 返回首頁</a>
+            <a href="/ksudoku/privacy_zh_hant.html">檢視隱私權政策 →</a>
+        </div>
+    </div>
+</body>
+</html>
