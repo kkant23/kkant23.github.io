@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-2048 - Privacy Policy</title>
+    <meta name="description" content="K-2048 - Privacy Policy">
+    <style>
+        :root {
+            --primary: #8C2D19;
+            --bg: #FBF9F5;
+            --card-bg: #FFFFFF;
+            --text-main: #2D241E;
+            --text-sub: #665C54;
+            --border: #ECE4D8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Hiragino Sans", "PingFang SC", "PingFang TC", sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 36px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(140, 45, 25, 0.06);
+            border: 1px solid var(--border);
+        }
+        .header { border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+        h1 { color: var(--primary); font-size: 24px; margin: 0 0 8px 0; }
+        .sub-desc { color: var(--text-sub); font-size: 15px; line-height: 1.6; margin: 0; }
+        h2 { font-size: 18px; color: var(--primary); margin-top: 28px; margin-bottom: 14px; border-left: 4px solid var(--primary); padding-left: 10px; }
+        h3 { font-size: 16px; margin: 16px 0 6px 0; color: var(--text-main); }
+        p, li { font-size: 14px; line-height: 1.7; color: var(--text-sub); }
+        ul { padding-left: 20px; margin: 8px 0; }
+        blockquote {
+            margin: 8px 0 16px 0; padding: 12px 16px;
+            background-color: #F8F5F0; border-left: 3px solid #C4A482;
+            border-radius: 0 8px 8px 0; color: #4A3E37; font-size: 14px; line-height: 1.6;
+        }
+        .card { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+        .card h4 { margin: 0 0 8px 0; color: var(--text-main); font-size: 15px; }
+        .contact-box { background-color: #F8F5F0; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+        .contact-item { margin: 8px 0; font-size: 14px; }
+        .contact-item strong { color: var(--text-main); }
+        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .footer-nav {
+            margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+        .footer-nav a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; }
+        .footer-nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: 13px;">
+            <a href="/k2048/en/" style="color: var(--primary); text-decoration: none; font-weight: 600;">← Back to Home</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <a href="/k2048/privacy.html" style="color: var(--text-sub); text-decoration: none;">한국어</a> |
+                <a href="/k2048/privacy_en.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">English</a> |
+                <a href="/k2048/privacy_ja.html" style="color: var(--text-sub); text-decoration: none;">日本語</a> |
+                <a href="/k2048/privacy_zh_hans.html" style="color: var(--text-sub); text-decoration: none;">简体中文</a> |
+                <a href="/k2048/privacy_zh_hant.html" style="color: var(--text-sub); text-decoration: none;">繁體中文</a>
+            </div>
+        </div>
+        <div class="header">
+            <h1>K-2048 Privacy Policy</h1>
+            <p class="sub-desc">K-2048 ("the App") respects your privacy and complies with applicable data protection laws. This policy explains what data is processed and how you can control your preferences.</p>
+        </div>
+
+        <h2>1. Data Collection & Local Storage</h2>
+        <ul>
+            <li><strong>No Personal Identity Collected</strong>: There is no sign-up or login. We do not collect your name, phone number, or email address.</li>
+            <li><strong>Encrypted On-Device Storage</strong>: Your active board, high scores, Codex progress, undo stack, and settings are stored locally with <strong>AES-256 encryption</strong>.</li>
+            <li><strong>Optional Global Leaderboard</strong>: Only when you explicitly tap Submit in the Leaderboard modal are your chosen nickname, score, mode/board size, and anonymous Device UID sent to the leaderboard server.</li>
+        </ul>
+
+        <h2>2. Third-Party SDKs & External Services</h2>
+        <p>To keep K-2048 100% free, monitor stability, and power optional rankings, we integrate the following trusted services:</p>
+
+        <div class="card">
+            <h4>① Google Mobile Ads (AdMob) & UMP</h4>
+            <ul>
+                <li><strong>Data</strong>: Device identifiers (IDFA or non-identifying ID), ad impressions and interactions</li>
+                <li><strong>Purpose</strong>: Adaptive bottom banners, interstitial ads, and optional rewarded ads (with GDPR/US privacy UMP consent)</li>
+                <li><strong>Note</strong>: Declining ATT serves non-personalized ads without limiting any gameplay feature.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h4>② Google Firebase Analytics & Crashlytics</h4>
+            <ul>
+                <li><strong>Data</strong>: Screen views, anonymized UI interaction events, and crash diagnostic logs</li>
+                <li><strong>Purpose</strong>: App stability improvements, crash debugging, and aggregate analytics</li>
+                <li><strong>Note</strong>: Fully anonymized and never used to personally identify you.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h4>③ Supabase Global Leaderboard & Apple Game Center</h4>
+            <ul>
+                <li><strong>Data</strong>: Optional player-chosen nickname, score, highest Zodiac tier, mode, and board size</li>
+                <li><strong>Purpose</strong>: Displaying live global rankings and Apple Game Center leaderboards</li>
+                <li><strong>Note</strong>: Nothing is uploaded unless you explicitly submit your score.</li>
+            </ul>
+        </div>
+
+        <h2>3. Data Retention</h2>
+        <ul>
+            <li>Uninstalling K-2048 permanently removes all locally stored game data and settings.</li>
+            <li>To request removal of a submitted leaderboard entry, please contact us via the email below.</li>
+        </ul>
+
+        <h2>4. Your Rights & Controls</h2>
+        <p>You can adjust permissions and privacy choices anytime:</p>
+        <ul>
+            <li><strong>Ad Tracking & UMP Consent</strong>: Manage inside the app at <code>Settings &gt; Community &amp; Privacy &gt; Privacy Settings</code> or in iOS <code>Settings &gt; Privacy &amp; Security &gt; Tracking</code>.</li>
+            <li><strong>Notifications</strong>: Toggle daily 9:00 AM reminders inside <code>Settings &gt; Alerts</code> or iOS <code>Settings &gt; K-2048 &gt; Notifications</code>.</li>
+            <li><strong>Data Deletion</strong>: Deleting the App erases all local save data immediately.</li>
+        </ul>
+
+        <h2>5. Privacy Contact</h2>
+        <p>If you have questions about this Privacy Policy, please contact us:</p>
+        <div class="contact-box">
+            <div class="contact-item"><strong>Privacy Officer</strong>: Jung Gu Kim (Kant)</div>
+            <div class="contact-item"><strong>Contact Email</strong>: <a href="mailto:kkant23@icloud.com">kkant23@icloud.com</a></div>
+            <div class="contact-item"><strong>Effective Date</strong>: December 27, 2026</div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="/k2048/en/">← Back to Home</a>
+            <a href="/k2048/support_en.html">View Support →</a>
+        </div>
+    </div>
+</body>
+</html>

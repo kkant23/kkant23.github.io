@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kant Apps - 融合東方傳統美學與現代體驗的 iOS 應用程式</title>
-    <meta name="description" content="Kant (Jung Gu Kim) 官方應用程式首頁。探索 K-日曆 (K-Calendar)、K-數獨 (K-Sudoku) 等融合韓紙美學與現代互動的免費 iOS 應用程式。">
+    <meta name="description" content="Kant (Jung Gu Kim) 官方應用程式首頁。探索 K-日曆 (K-Calendar)、K-數獨 (K-Sudoku)、K-2048 等融合韓紙美學與現代互動的免費 iOS 應用程式。">
     <link rel="alternate" hreflang="ko" href="https://kkant23.github.io/">
     <link rel="alternate" hreflang="en" href="https://kkant23.github.io/en/">
     <link rel="alternate" hreflang="ja" href="https://kkant23.github.io/ja/">
@@ -43,7 +43,7 @@
             border-bottom: 1px solid var(--border);
         }
         .header-inner {
-            max-width: 1040px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 12px 20px;
             display: flex;
@@ -103,7 +103,7 @@
             font-weight: 600;
         }
         .main-wrap {
-            max-width: 1040px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 40px 20px 56px;
         }
@@ -180,7 +180,7 @@
         }
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
             margin-bottom: 36px;
         }
@@ -425,7 +425,12 @@
             color: var(--primary);
             text-decoration: underline;
         }
-        @media (max-width: 760px) {
+        @media (max-width: 980px) {
+            .apps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 680px) {
             .apps-grid {
                 grid-template-columns: 1fr;
             }
@@ -558,6 +563,39 @@
                             <a href="/ksudoku/support_zh_hant.html">客戶支援</a>
                             <span class="dot">·</span>
                             <a href="/ksudoku/privacy_zh_hant.html">隱私權政策</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="app-card">
+                    <a href="/k2048/zh-hant/" class="card-banner-link">
+                        <div class="card-banner">
+                            <img src="/k2048/banner_zh_hant.jpg" alt="K-2048 - 傳統十二生肖合成益智" loading="lazy">
+                            <span class="category-badge">益智 · 合成遊戲</span>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <div class="app-header">
+                            <img src="/k2048/icon.png" alt="K-2048 icon" class="app-icon">
+                            <div class="app-titles">
+                                <h3><a href="/k2048/zh-hant/">K-2048</a></h3>
+                                <div class="app-tagline">傳統2048 十二生肖合成益智</div>
+                            </div>
+                        </div>
+                        <p class="app-desc">滑動合併可愛的十二生肖方塊，從鼠(2)進化到黃金福豬(4096)！經典與道具雙模式、四種棋盤、四大天王技能與全球排行榜 100% 免費暢玩。</p>
+                        <div class="tag-list">
+                        <span class="tag">十二生肖合成</span>
+                        <span class="tag">經典與道具</span>
+                        <span class="tag">4種棋盤尺寸</span>
+                        <span class="tag">全球排行榜</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/k2048/zh-hant/" class="btn btn-primary">查看詳情 →</a>
+                            <a href="https://apps.apple.com/app/id6852440634" class="btn btn-outline" target="_blank" rel="noopener"> App Store</a>
+                        </div>
+                        <div class="card-links">
+                            <a href="/k2048/support_zh_hant.html">客戶支援</a>
+                            <span class="dot">·</span>
+                            <a href="/k2048/privacy_zh_hant.html">隱私權政策</a>
                         </div>
                     </div>
                 </article>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kant Apps - 한국의 전통 미학과 현대적 감성을 담은 iOS 앱</title>
-    <meta name="description" content="K-달력(K-Calendar), K-스도쿠(K-Sudoku) 등 한국의 전통 미학과 모던 UX를 결합한 Kant (Jung Gu Kim)의 iOS 앱 공식 포털">
+    <meta name="description" content="K-달력(K-Calendar), K-스도쿠(K-Sudoku), K-2048 등 한국의 전통 미학과 모던 UX를 결합한 Kant (Jung Gu Kim)의 iOS 앱 공식 포털">
     <link rel="alternate" hreflang="ko" href="https://kkant23.github.io/">
     <link rel="alternate" hreflang="en" href="https://kkant23.github.io/en/">
     <link rel="alternate" hreflang="ja" href="https://kkant23.github.io/ja/">
@@ -43,7 +43,7 @@
             border-bottom: 1px solid var(--border);
         }
         .header-inner {
-            max-width: 1040px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 12px 20px;
             display: flex;
@@ -103,7 +103,7 @@
             font-weight: 600;
         }
         .main-wrap {
-            max-width: 1040px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 40px 20px 56px;
         }
@@ -180,7 +180,7 @@
         }
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
             margin-bottom: 36px;
         }
@@ -425,7 +425,12 @@
             color: var(--primary);
             text-decoration: underline;
         }
-        @media (max-width: 760px) {
+        @media (max-width: 980px) {
+            .apps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 680px) {
             .apps-grid {
                 grid-template-columns: 1fr;
             }
@@ -558,6 +563,39 @@
                             <a href="/ksudoku/support.html">고객 지원</a>
                             <span class="dot">·</span>
                             <a href="/ksudoku/privacy.html">개인정보 처리방침</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="app-card">
+                    <a href="/k2048/" class="card-banner-link">
+                        <div class="card-banner">
+                            <img src="/k2048/banner_ko.jpg" alt="K-2048 - 전통 12지신 머지 퍼즐" loading="lazy">
+                            <span class="category-badge">퍼즐 · 머지 게임</span>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <div class="app-header">
+                            <img src="/k2048/icon.png" alt="K-2048 icon" class="app-icon">
+                            <div class="app-titles">
+                                <h3><a href="/k2048/">K-2048</a></h3>
+                                <div class="app-tagline">전통 12지신 2048 머지 퍼즐</div>
+                            </div>
+                        </div>
+                        <p class="app-desc">귀여운 12지신 타일을 합쳐 쥐(2)부터 황금 복돼지(4096)까지 진화시키는 민화 감성 2048! 오리지널·아이템 모드, 4종 보드, 사천왕 스킬, 글로벌 랭킹을 100% 무료로 즐겨보세요.</p>
+                        <div class="tag-list">
+                        <span class="tag">12지신 머지</span>
+                        <span class="tag">오리지널·아이템</span>
+                        <span class="tag">4종 보드 크기</span>
+                        <span class="tag">글로벌 순위표</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/k2048/" class="btn btn-primary">자세히 보기 →</a>
+                            <a href="https://apps.apple.com/app/id6852440634" class="btn btn-outline" target="_blank" rel="noopener"> App Store</a>
+                        </div>
+                        <div class="card-links">
+                            <a href="/k2048/support.html">고객 지원</a>
+                            <span class="dot">·</span>
+                            <a href="/k2048/privacy.html">개인정보 처리방침</a>
                         </div>
                     </div>
                 </article>
