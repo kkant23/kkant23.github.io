@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Welcome to K-2048!",
+    "body": "Merge the 12 Zodiac animals from Rat (2) to Golden Lucky Pig (4096) in Original or Item Special mode!",
+    "category": "new_game",
+    "dateString": "2026.12.26",
+    "isEnabled": true,
+    "pushBanner": false
+  },
+  {
+    "id": 2,
+    "title": "Tip: Four Guardians & Lucky Magpie",
+    "body": "Defeat mischievous Yokai by merging adjacent Zodiac tiles, tap the Lucky Magpie for bonus blessings, and unleash Four Guardian skills!",
+    "category": "notice",
+    "dateString": "2026.12.26",
+    "isEnabled": true,
+    "pushBanner": false
+  }
+]
