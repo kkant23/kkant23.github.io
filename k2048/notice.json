@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "title": "K-2048 v1.0.0 Launch!",
+  "content": "Enjoy our unified K-Series launch animation, 2-Depth Settings, Firebase stability monitoring, native Taptic Engine haptics, daily 9 AM reminders, and App Store review integration.\n\n• Seamless intro-to-start animation\n• Original & Item Special modes (4x4 / 5x5 / 6x6 / 8x8)\n• 5 languages supported (EN / KO / JA / ZH-Hans / ZH-Hant)",
+  "badgeText": "Launch",
+  "actionType": "dismiss",
+  "actionButtonTitle": "Confirm",
+  "actionUrl": "https://apps.apple.com",
+  "isDismissible": true,
+  "isEnabled": true,
+  "dateString": "2026.12.26",
+  "dontShowAgainDays": 0,
+  "latestVersion": "1.0.0"
+}
